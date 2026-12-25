@@ -3,4 +3,4 @@ uvicorn
 sqlalchemy
 pandas
 joblib
-scikit-leanr==1.10.0
+scikit-learn==1.10.0
