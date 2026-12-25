@@ -2,8 +2,11 @@ const $ = id => document.getElementById(id);
 const level = risk => risk >= 70 ? "high" : risk >= 40 ? "mid" : "low";
 const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || "" });
 
-async function loadHistory() {
-  const rows = await (await fetch("/api/history")).json();
+// History stays in this browser only
+function readHistory() {
+  try { return JSON.parse(localStorage.getItem("history")) || []; } catch { return []; }
+}
+function showHistory(rows) {
   $("history").replaceChildren(...rows.map(r => el("li", `${r.verdict} (${r.risk}%): ${r.url}`, level(r.risk))));
 }
 
@@ -24,9 +27,12 @@ $("form").addEventListener("submit", async e => {
     box.append(el("h2", `${d.verdict}: ${d.risk}%`), el("p", d.url), list,
                el("p", "This is an estimate, not a guarantee that a site is safe."));
     $("result").replaceChildren(box);
-    loadHistory();
+    const rows = [d, ...readHistory()].slice(0, 10);
+    try { localStorage.setItem("history", JSON.stringify(rows)); } catch {}
+    showHistory(rows);
   } catch (err) {
     $("result").textContent = "Could not check that link. " + err.message;
   }
 });
-loadHistory();
+showHistory(readHistory());
+  
