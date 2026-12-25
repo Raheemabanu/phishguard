@@ -66,13 +66,6 @@ def analyze(data: UrlIn):
     return {"url": url, "risk": risk, "verdict": verdict, "reasons": found}
 
 
-@app.get("/api/history")
-def history():
-    with Session(engine) as db:
-        rows = db.scalars(select(Scan).order_by(Scan.id.desc()).limit(10))
-        return [{"url": r.url, "risk": r.risk, "verdict": r.verdict} for r in rows]
-
-
 app.mount("/", StaticFiles(directory=BASE.parent / "frontend", html=True), name="frontend")
 
 
