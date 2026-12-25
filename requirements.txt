@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+sqlalchemy
+pandas
+joblib
+scikit-leanr==1.10.0

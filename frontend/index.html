@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishGuard | Link Safety Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>🛡️ PhishGuard</b><span>Phishing Link Detector</span></nav>
+<header>
+  <h1>Check a link before you click</h1>
+  <p>Machine learning based phishing risk estimate.</p>
+  <form id="form">
+    <input id="url" required minlength="4" placeholder="Paste a URL here" aria-label="URL to check">
+    <button>Check link</button>
+  </form>
+</header>
+<main>
+  <section id="result" aria-live="polite"></section>
+  <div class="cards">
+    <article><h3>1. Paste</h3><p>Copy any suspicious link and paste it above.</p></article>
+    <article><h3>2. Analyze</h3><p>The model studies the pattern of the URL.</p></article>
+    <article><h3>3. Decide</h3><p>See the risk level and the reasons.</p></article>
+  </div>
+  <section class="panel">
+    <h2>Recent checks</h2>
+    <ul id="history"></ul>
+  </section>
+</main>
+<footer>PhishGuard student project. Results are estimates, not guarantees.</footer>
+<script src="app.js"></script>
+</body>
+</html>
